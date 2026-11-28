@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>软软聊天室</title>
+  <link id="favicon" rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="logo">☁️</div>
+      <div><h1>软软聊天室</h1><p>和大家轻松聊聊天</p></div>
+      <span class="online"><i></i> 在线</span>
+    </header>
+    <section class="identity">
+      <label for="nickname">你的昵称</label>
+      <input id="nickname" maxlength="24" placeholder="输入昵称">
+      <button id="saveName" class="soft">保存</button>
+    </section>
+    <section id="messages" class="messages" aria-live="polite">
+      <div class="welcome">欢迎来到聊天室 ☁️</div>
+    </section>
+    <section class="composer">
+      <div class="tools">
+        <button id="emojiBtn" class="tool" title="表情">😊</button>
+        <label class="tool upload" title="发送图片">🖼️<input id="imageInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+        <button id="voiceBtn" class="tool" title="语音通话">🎙️</button>
+        <button id="notifyBtn" class="tool" title="开启消息通知">🔔</button>
+        <button id="adminBtn" class="tool" title="管理员">⚙️</button>
+        <span id="status"></span>
+      </div>
+      <div id="emojiPanel" class="emoji-panel hidden">😀 😃 😄 😁 😆 😂 🥰 😍 😎 🤔 😭 👍 👎 ❤️ 💖 🎉 🌸 ☁️</div>
+      <div class="sendrow">
+        <textarea id="messageInput" rows="1" maxlength="2000" placeholder="输入消息，按 Enter 发送…"></textarea>
+        <button id="sendBtn" class="send">发送</button>
+      </div>
+    </section>
+    <footer>消息最多保存最近 1000 条 · 图片最大 5MB</footer>
+  <div id="voiceStatus" class="voice-status">语音未连接</div>
+  </main>
+  <div id="adminModal" class="modal hidden">
+    <div class="dialog">
+      <button id="closeAdmin" class="close">×</button>
+      <h2>管理员工具</h2>
+      <input id="adminPassword" type="password" placeholder="管理员密码">
+      <button id="adminLogin" class="send wide">登录</button>
+      <p id="adminStatus"></p>
+      <div class="admin-actions"><input id="muteName" placeholder="要禁言的在线昵称"><input id="muteMinutes" type="number" min="0" max="10080" value="10" placeholder="分钟（0=本次在线期间）"></div>
+      <div class="admin-actions"><button id="muteBtn" class="soft" disabled>禁言</button><button id="unmuteBtn" class="soft" disabled>解除禁言</button></div>
+      <div class="admin-actions">
+        <input id="pokeTarget" placeholder="目标昵称，或输入所有人">
+        <button id="pokeBtn" class="soft" disabled>戳一戳</button>
+      </div>
+    </div>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
